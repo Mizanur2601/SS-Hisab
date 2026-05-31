@@ -40,7 +40,7 @@
   header {
     background: linear-gradient(135deg, #c9706a 0%, #8b3a3a 50%, #c9913a 100%);
     color: white;
-    padding: 0 24px;
+    padding: 0 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -48,16 +48,19 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    min-height: 68px;
+    min-height: 60px;
+    flex-wrap: wrap;
+    gap: 6px;
   }
   .header-left { display: flex; flex-direction: column; }
   header h1 {
     font-family: 'Playfair Display', serif;
-    font-size: 1.45rem;
+    font-size: 1.2rem;
     font-weight: 700;
     letter-spacing: 0.3px;
     line-height: 1.2;
   }
+  @media(max-width:480px){ header h1 { font-size: 1rem; } }
   header h1 .flower { font-style: normal; opacity: 0.9; }
   header span { font-size: 0.78rem; opacity: 0.8; margin-top: 2px; }
   .header-deco {
@@ -80,7 +83,8 @@
     gap: 14px;
     margin-bottom: 24px;
   }
-  @media(max-width:600px){ .summary { grid-template-columns: 1fr; } }
+  @media(max-width:600px){ .summary { grid-template-columns: repeat(3,1fr); gap: 8px; } }
+  @media(max-width:600px){ .card { padding: 12px 10px; } .card-amount { font-size: 1.1rem; } .card-label { font-size: 0.68rem; } }
   .card {
     background: var(--card);
     border-radius: 20px;
@@ -131,6 +135,7 @@
     color: var(--text-muted);
     transition: all 0.2s;
   }
+  @media(max-width:480px){ .tab-btn { font-size: 0.7rem; padding: 8px 2px; } }
   .tab-btn.active {
     background: linear-gradient(135deg, #c9706a, #8b3a3a);
     color: white;
@@ -427,9 +432,11 @@
   .modal {
     background: white;
     border-radius: 24px;
-    padding: 28px;
-    width: 92%;
+    padding: 24px 20px;
+    width: 95%;
     max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
     box-shadow: 0 20px 60px rgba(181,99,106,0.25);
     animation: popIn 0.2s cubic-bezier(.4,0,.2,1);
     border: 1.5px solid var(--border);
@@ -442,16 +449,16 @@
     width: 100%;
     border: 1.5px solid var(--border);
     border-radius: 12px;
-    padding: 10px 13px;
+    padding: 12px 13px;
     font-family: 'Hind Siliguri', sans-serif;
-    font-size: 0.97rem;
+    font-size: 16px;
     background: #fff9f7;
     color: var(--text);
     outline: none;
   }
   .modal-field input:focus { border-color: var(--rose); }
   .modal-btns { display: flex; gap: 10px; margin-top: 18px; }
-  .modal-btns .btn { flex: 1; }
+  .modal-btns .btn { flex: 1; padding: 14px; font-size: 0.95rem; }
   .btn-cancel { background: #f8f0ee; color: var(--text-muted); }
   .btn-cancel:hover { background: #f0dede; }
 
@@ -525,7 +532,17 @@
   }
 
   /* Toast */
-  #toast {
+  @media(max-width:600px){
+    .container { padding: 16px 12px 100px; }
+    .form-card { padding: 16px; }
+    .btn { font-size: 0.9rem; padding: 11px; }
+    .filter-bar { gap: 6px; }
+    .filter-bar input, .filter-bar select { font-size: 0.82rem; padding: 7px 9px; }
+    .form-group input, .form-group select, .form-group textarea { font-size: 16px; padding: 12px 13px; }
+    .item-row input, .item-row select { font-size: 16px; }
+  }
+
+  /* Toast */
     position: fixed;
     bottom: 24px;
     left: 50%;
@@ -544,8 +561,10 @@
   #toast.show { transform: translateX(-50%) translateY(0); }
 
   @media(max-width:640px){
-    .table-scroll { overflow-x: auto; }
-    table { min-width: 520px; }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { min-width: 460px; }
+    thead th { font-size: 0.78rem; padding: 10px 8px; }
+    tbody td { font-size: 0.82rem; padding: 9px 8px; }
   }
 
   /* Login Screen */
@@ -586,7 +605,7 @@
     border-radius: 12px;
     padding: 12px 14px;
     font-family: 'Hind Siliguri', sans-serif;
-    font-size: 0.97rem;
+    font-size: 16px;
     background: #fff9f7;
     color: var(--text);
     outline: none;
@@ -710,14 +729,14 @@
 </div>
 
 <header>
-  <div>
-    <h1>💼 ব্যবসার হিসাব</h1>
-    <span id="header-date"></span>
+  <div class="header-left">
+    <h1>🌸 হিসাবের খাতা</h1>
+    <span id="header-date" style="font-size:0.72rem;opacity:0.8;margin-top:2px"></span>
   </div>
-  <div style="display:flex;gap:10px;align-items:center">
-    <button class="export-btn" onclick="exportCSV()">📥 CSV Export</button>
-    <button class="export-btn" onclick="document.getElementById('change-pass-modal').classList.add('open')">🔒 পাসওয়ার্ড</button>
-    <button class="logout-btn" onclick="doLogout()">🚪 লগআউট</button>
+  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+    <button class="export-btn" onclick="exportCSV()">📥 CSV</button>
+    <button class="export-btn" onclick="document.getElementById('change-pass-modal').classList.add('open')">🔒</button>
+    <button class="logout-btn" onclick="doLogout()">🚪</button>
   </div>
 </header>
 
